@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local package installs
+.packages/
+
+# Tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Streamlit
+.streamlit/secrets.toml
+streamlit_*.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Data outputs
+data/processed/*
+!data/processed/.gitkeep
+!data/processed/operational_dataset.csv
+data/processed/downloads/
+
+# Large local public source files
+produccin-de-pozos-de-gas-y-petrleo-20*.csv
+
+# Environment
+.env
