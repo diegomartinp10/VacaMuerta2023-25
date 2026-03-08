@@ -155,6 +155,30 @@ Notas:
 - No hace falta configurar secretos para la version actual, porque el dataset procesado ya viaja dentro del repo.
 - Si mas adelante queres consumir una URL remota, podes cargar `VM_PRIMARY_DATASET_URL` como secreto o variable de entorno segun la plataforma.
 
+## Deploy en Render
+
+El repositorio tambien queda preparado para desplegarse en Render con configuracion declarativa:
+
+- [render.yaml](./render.yaml) define el servicio web, el comando de build, el comando de arranque y el health check.
+- [.python-version](./.python-version) fija Python `3.11`, alineado con el proyecto.
+- La app escucha en `0.0.0.0:$PORT`, que es el formato esperado por Render para servicios web.
+
+Pasos:
+
+1. En Render, entrar a `New +` -> `Blueprint`.
+2. Conectar este repositorio.
+3. Confirmar el servicio `vaca-muerta-analytics`.
+4. Crear el deploy.
+
+Si preferis crear el servicio manualmente en lugar de usar Blueprint:
+
+- Runtime: `Python`
+- Build Command: `pip install -r requirements.txt`
+- Start Command: `streamlit run app.py --server.address 0.0.0.0 --server.port $PORT --server.headless true`
+- Health Check Path: `/_stcore/health`
+
+La version actual no necesita secretos ni discos persistentes para correr en Render.
+
 ## Tests
 
 Ejecutar:
