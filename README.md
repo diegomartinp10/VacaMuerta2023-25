@@ -51,6 +51,7 @@ project/
       vaca_muerta_operaciones_sample.csv
     processed/
       .gitkeep
+      operational_dataset.csv
   src/
     __init__.py
     config.py
@@ -117,6 +118,8 @@ La app intentara cargar, en este orden:
 2. una URL remota definida por variable de entorno
 3. `data/raw/vaca_muerta_operaciones_sample.csv` como fallback
 
+El repositorio ya incluye `data/processed/operational_dataset.csv`, listo para usar en despliegues cloud sin depender de los CSV crudos grandes.
+
 ## Variables de entorno
 
 Variables opcionales definidas en `.env.example`:
@@ -135,6 +138,22 @@ Si mas adelante queres conectar datos reales:
 - configura `VM_PRIMARY_DATASET_URL` en tu `.env`
 
 Las columnas canonicas se centralizan en `src/config.py`.
+
+## Deploy en Streamlit Community Cloud
+
+La version actual del repositorio ya esta preparada para desplegarse sin archivos locales adicionales:
+
+1. Crear una nueva app en Streamlit Community Cloud.
+2. Seleccionar el repositorio y la rama `main`.
+3. Usar `app.py` como entrypoint.
+4. En `Advanced settings`, elegir Python `3.11` para mantener paridad con el entorno de desarrollo.
+5. Desplegar.
+
+Notas:
+
+- No hace falta `packages.txt` porque la app no requiere dependencias de sistema fuera de Python.
+- No hace falta configurar secretos para la version actual, porque el dataset procesado ya viaja dentro del repo.
+- Si mas adelante queres consumir una URL remota, podes cargar `VM_PRIMARY_DATASET_URL` como secreto o variable de entorno segun la plataforma.
 
 ## Tests
 
@@ -163,4 +182,4 @@ Cobertura actual:
 
 ## Estado actual
 
-La aplicacion ya es funcional con datos mock y esta lista para evolucionar hacia una version conectada a datasets publicos reales.
+La aplicacion ya es funcional con un dataset procesado integrado en el repo y queda lista para mostrar en CV, entrevistas o desplegar directamente en Streamlit Community Cloud.
